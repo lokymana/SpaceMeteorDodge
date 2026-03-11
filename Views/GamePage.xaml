@@ -1,0 +1,122 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SpaceMeteorDodge.Views.GamePage"
+             BackgroundColor="#040B18">
+
+    <AbsoluteLayout x:Name="GameCanvas"
+                    HorizontalOptions="FillAndExpand"
+                    VerticalOptions="FillAndExpand">
+
+        <Frame x:Name="TimerFrame"
+               BorderColor="#3359A8"
+               BackgroundColor="#102447"
+               CornerRadius="20"
+               Padding="10"
+               HasShadow="True"
+               IsVisible="False"
+               AbsoluteLayout.LayoutBounds="0.5, 0.05, -1, -1"
+               AbsoluteLayout.LayoutFlags="PositionProportional">
+            <Label x:Name="TimerLabel"
+                   Text="30"
+                   FontSize="36"
+                   FontAttributes="Bold"
+                   TextColor="White"
+                   HorizontalTextAlignment="Center"
+                   VerticalTextAlignment="Center" />
+        </Frame>
+
+        <ContentView x:Name="FruitInfoPanel"
+                     BackgroundColor="#DD0C1A33"
+                     IsVisible="False"
+                     AbsoluteLayout.LayoutBounds="0.5, 0.5, 0.88, 0.7"
+                     AbsoluteLayout.LayoutFlags="All"
+                     Padding="20"
+                     ZIndex="10">
+            <VerticalStackLayout Spacing="16">
+                <Label Text="Uzay Nesneleri ve Puanlar"
+                       TextColor="White"
+                       FontSize="24"
+                       FontAttributes="Bold"
+                       HorizontalOptions="Center" />
+
+                <VerticalStackLayout x:Name="FruitInfoList" Spacing="12" />
+
+                <Button Text="Tamam, Goreve Basla"
+                        Clicked="OnStartAfterInfoClicked"
+                        BackgroundColor="#2E6DF6"
+                        TextColor="White"
+                        FontAttributes="Bold"
+                        CornerRadius="10"
+                        Padding="12,6"
+                        HorizontalOptions="Center" />
+            </VerticalStackLayout>
+        </ContentView>
+
+        <Image x:Name="Basket"
+               Source="starship.png"
+               WidthRequest="90"
+               HeightRequest="90"
+               AbsoluteLayout.LayoutBounds="150,440,110,48"
+               AbsoluteLayout.LayoutFlags="None">
+            <Image.GestureRecognizers>
+                <PanGestureRecognizer PanUpdated="OnPanUpdated" />
+            </Image.GestureRecognizers>
+        </Image>
+
+        <Label x:Name="ScoreLabel"
+               Text="Skor: 0"
+               FontSize="22"
+               TextColor="#9BE870"
+               HorizontalOptions="Start"
+               VerticalOptions="Start"
+               Margin="10"
+               ZIndex="1" />
+
+        <Button x:Name="RestartButton"
+                Text="Yeniden Baslat"
+                IsVisible="False"
+                AbsoluteLayout.LayoutBounds="150, 550, 160, 42"
+                AbsoluteLayout.LayoutFlags="None"
+                Clicked="OnRestartClicked" />
+
+        <Grid x:Name="ScoreBoardPanel"
+              BackgroundColor="#EE0C1A33"
+              Padding="20"
+              IsVisible="False"
+              RowSpacing="10"
+              ColumnSpacing="0"
+              AbsoluteLayout.LayoutBounds="0.5, 0.5, 300, 300"
+              AbsoluteLayout.LayoutFlags="PositionProportional"
+              ZIndex="5">
+
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <Label Text="Gorev Skor Tablosu"
+                   TextColor="White"
+                   FontSize="24"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"
+                   Grid.Row="0"/>
+
+            <StackLayout x:Name="ScoreList"
+                         Grid.Row="1"
+                         Spacing="8" />
+
+            <Button Text="Kapat"
+                    Grid.Row="2"
+                    Clicked="OnCloseScoreBoardClicked"
+                    BackgroundColor="#1F3D77"
+                    TextColor="White"/>
+        </Grid>
+
+    </AbsoluteLayout>
+</ContentPage>
+
+
+
+

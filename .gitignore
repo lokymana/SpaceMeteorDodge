@@ -1,0 +1,10 @@
+﻿bin/
+obj/
+.vs/
+*.user
+*.suo
+*.pfx
+*.keystore
+*.log
+.DS_Store
+Thumbs.db

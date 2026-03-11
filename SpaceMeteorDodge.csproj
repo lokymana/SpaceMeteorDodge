@@ -1,0 +1,75 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>net10.0-android;net10.0-windows10.0.19041.0</TargetFrameworks>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>SpaceMeteorDodge</RootNamespace>
+    <UseMaui>true</UseMaui>
+    <SingleProject>true</SingleProject>
+    <ImplicitUsings>enable</ImplicitUsings>
+
+    <ApplicationTitle>Space Meteor Dodge</ApplicationTitle>
+    <ApplicationId>com.lokmananik.spacemeteordodge</ApplicationId>
+    <ApplicationIdGuid>b7f8d26a-5de8-4c35-9b0d-4d932d3db5a1</ApplicationIdGuid>
+
+    <ApplicationDisplayVersion>1.0.0</ApplicationDisplayVersion>
+    <ApplicationVersion>1</ApplicationVersion>
+
+    <SkipValidateMauiImplicitPackageReferences>true</SkipValidateMauiImplicitPackageReferences>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">
+    <SupportedOSPlatformVersion>24.0</SupportedOSPlatformVersion>
+    <TargetPlatformVersion>36.0</TargetPlatformVersion>
+    <AndroidMinimumSdkVersion>24</AndroidMinimumSdkVersion>
+    <AndroidTargetSdkVersion>36</AndroidTargetSdkVersion>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">
+    <SupportedOSPlatformVersion>10.0.17763.0</SupportedOSPlatformVersion>
+    <TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
+    <WindowsPackageType>None</WindowsPackageType>
+    <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <MauiIcon Include="Resources/Images/appicon.png" />
+    <MauiSplashScreen Include="Resources/Splash/splash.png" Color="#FFFFFF" BaseSize="256,256" />
+
+    <MauiImage Include="Resources\Images\*" Exclude="Resources\Images\appicon.png" />
+    <MauiImage Update="Resources\Images\dotnet_bot.svg" BaseSize="168,208" />
+
+    <MauiFont Include="Resources\Fonts\*" />
+    <MauiAsset Include="Resources\Raw\**" LogicalName="%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Remove="MainPage.xaml.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <MauiXaml Remove="MainPage.xaml" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="10.0.0" />
+    <PackageReference Include="Plugin.Maui.Audio" Version="2.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <MauiAsset Include="Resources\Sounds\golden.mp3" LogicalName="golden.mp3" />
+    <MauiAsset Include="Resources\Sounds\good.mp3" LogicalName="good.mp3" />
+    <MauiAsset Include="Resources\Sounds\rotten.mp3" LogicalName="rotten.mp3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <MauiXaml Update="Views\GamePage.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </MauiXaml>
+    <MauiXaml Update="Views\MainPage.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </MauiXaml>
+  </ItemGroup>
+
+</Project>
+
